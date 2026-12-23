@@ -32,7 +32,7 @@ Use GitHub Actions to compile the real `.apk` automatically on GitHub's servers:
 ## Option 2: Build APK on Your Computer (One Command)
 
 ### Requirements
-- **Node.js 20+** (https://nodejs.org)
+- **Node.js 22+** (https://nodejs.org)
 - **Java JDK 21** (https://adoptium.net)
 - **Android Studio** (with Android SDK & Platform Tools installed)
 

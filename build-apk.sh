@@ -2,7 +2,7 @@
 set -euo pipefail
 
 echo "=== Khata Android APK Builder ==="
-echo "Requirements: Node.js 20+, Java 21, and Android SDK (ANDROID_HOME set)."
+echo "Requirements: Node.js 22+, Java 21, and Android SDK (ANDROID_HOME set)."
 echo ""
 
 echo "[1/5] Installing npm dependencies..."

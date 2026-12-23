@@ -17,7 +17,6 @@ export const AndroidApkGuide: React.FC = () => {
       appId: 'com.khata.finance',
       appName: 'Khata',
       webDir: 'dist',
-      bundledWebRuntime: false,
       backgroundColor: '#090a14',
       server: {
         androidScheme: 'https',

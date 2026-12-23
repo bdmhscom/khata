@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 echo === Khata Android APK Builder (Windows) ===
-echo Requirements: Node.js 20+, Java 21, and Android Studio / Android SDK.
+echo Requirements: Node.js 22+, Java 21, and Android Studio / Android SDK.
 echo.
 
 echo [1/5] Installing npm dependencies...
@@ -32,6 +32,6 @@ exit /b 0
 
 :error
 echo.
-echo Build failed. Check that Node.js 20+, Java 21, and Android SDK are installed.
+echo Build failed. Check that Node.js 22+, Java 21, and Android SDK are installed.
 pause
 exit /b 1
