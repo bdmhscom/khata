@@ -1,0 +1,6 @@
+{
+  "name": "Khata",
+  "description": "Offline-first personal finance app with multi-currency BDT and SAR wallets, bank accounts, DPS plans, backup auditing, Google Drive backup, and local JSON file backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

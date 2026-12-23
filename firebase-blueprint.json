@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile, currency preferences, and active wallet pointer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID owning this profile." },
+        "name": { "type": "string", "description": "Display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "homeCountry": { "type": "string", "description": "ISO home country code (e.g. BD)." },
+        "workCountry": { "type": "string", "description": "ISO work country code (e.g. SA)." },
+        "shortAmounts": { "type": "boolean", "description": "Use abbreviated K/M formatting." },
+        "timezone": { "type": "string", "description": "IANA timezone name." },
+        "currentWalletUuid": { "type": "string", "description": "Currently selected wallet UUID." },
+        "recurringSeq": { "type": "number", "description": "Monotonic sequence counter for recurring rule IDs." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "email", "homeCountry", "workCountry", "shortAmounts", "timezone", "currentWalletUuid", "recurringSeq", "createdAt", "updatedAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Isolated currency wallet belonging to a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "currency_code": { "type": "string" },
+        "opening_balance": { "type": "string" },
+        "country_code": { "type": "string" },
+        "country_role": { "type": "string" },
+        "closed": { "type": "boolean" },
+        "country_name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "currency_code", "opening_balance", "country_code", "country_role", "closed", "createdAt", "updatedAt"]
+    },
+    "Account": {
+      "title": "Bank Account",
+      "description": "Bank account inside a specific currency wallet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "wallet_uuid": { "type": "string" },
+        "name": { "type": "string" },
+        "bank_name": { "type": "string" },
+        "account_no": { "type": "string" },
+        "opening_balance": { "type": "string" },
+        "is_active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "wallet_uuid", "name", "bank_name", "account_no", "opening_balance", "is_active", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Custom Category",
+      "description": "User-defined income or expense category.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "name": { "type": "string" },
+        "icon": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "type", "name", "icon", "createdAt", "updatedAt"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Person or company linked to loans.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "name": { "type": "string" },
+        "company": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "note": { "type": "string" },
+        "has_photo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "name", "has_photo", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Income or expense record (receipt images stay local / in Google Drive).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "wallet_uuid": { "type": "string" },
+        "account_uuid": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "amount": { "type": "string" },
+        "category": { "type": "string" },
+        "note": { "type": "string" },
+        "date": { "type": "string" },
+        "has_receipt": { "type": "boolean" },
+        "created_at": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "wallet_uuid", "type", "amount", "category", "note", "date", "has_receipt", "created_at", "createdAt", "updatedAt"]
+    },
+    "Transfer": {
+      "title": "Transfer",
+      "description": "Internal or cross-currency transfer between wallets or accounts.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "from_wallet_uuid": { "type": "string" },
+        "to_wallet_uuid": { "type": "string" },
+        "from_account_uuid": { "type": "string" },
+        "to_account_uuid": { "type": "string" },
+        "from_amount": { "type": "string" },
+        "to_amount": { "type": "string" },
+        "fee": { "type": "string" },
+        "rate": { "type": "string" },
+        "method": { "type": "string" },
+        "reference": { "type": "string" },
+        "date": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "from_wallet_uuid", "to_wallet_uuid", "from_amount", "to_amount", "fee", "rate", "method", "reference", "date", "note", "createdAt", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "Savings Goal",
+      "description": "Wallet-scoped savings goal with progress tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "wallet_uuid": { "type": "string" },
+        "name": { "type": "string" },
+        "target_amount": { "type": "string" },
+        "saved_amount": { "type": "string" },
+        "target_date": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "wallet_uuid", "name", "target_amount", "saved_amount", "note", "createdAt", "updatedAt"]
+    },
+    "DpsPlan": {
+      "title": "DPS Plan",
+      "description": "Deposit Pension Scheme / committee savings plan scoped to a wallet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "wallet_uuid": { "type": "string" },
+        "name": { "type": "string" },
+        "monthly_amount": { "type": "string" },
+        "months": { "type": "number" },
+        "rate": { "type": "string" },
+        "start_date": { "type": "string" },
+        "received_on": { "type": "string" },
+        "received_amount": { "type": "string" },
+        "payout_interest": { "type": "string" },
+        "payout_deduction": { "type": "string" },
+        "closed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "wallet_uuid", "name", "monthly_amount", "months", "rate", "start_date", "closed", "createdAt", "updatedAt"]
+    },
+    "DpsInstallment": {
+      "title": "DPS Installment",
+      "description": "Individual installment paid into a DPS plan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "plan_uuid": { "type": "string" },
+        "amount": { "type": "string" },
+        "date": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "plan_uuid", "amount", "date", "note", "createdAt", "updatedAt"]
+    },
+    "Loan": {
+      "title": "Loan",
+      "description": "Lent or borrowed loan record scoped to a wallet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "uuid": { "type": "string" },
+        "wallet_uuid": { "type": "string" },
+        "contact_uuid": { "type": "string" },
+        "direction": { "type": "string", "enum": ["lent", "borrowed"] },
+        "amount": { "type": "string" },
+        "repaid": { "type": "string" },
+        "date": { "type": "string" },
+        "due_date": { "type": "string" },
+        "note": { "type": "string" },
+        "closed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "uuid", "wallet_uuid", "direction", "amount", "repaid", "date", "note", "closed", "createdAt", "updatedAt"]
+    },
+    "RecurringRule": {
+      "title": "Recurring Rule",
+      "description": "Scheduled recurring income or expense rule.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "id": { "type": "number" },
+        "wallet_uuid": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "amount": { "type": "string" },
+        "category": { "type": "string" },
+        "note": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "monthly", "yearly"] },
+        "mode": { "type": "string", "enum": ["remind", "auto"] },
+        "end_date": { "type": "string" },
+        "account_uuid": { "type": "string" },
+        "start_date": { "type": "string" },
+        "next_date": { "type": "string" },
+        "is_active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "id", "wallet_uuid", "type", "amount", "category", "note", "frequency", "mode", "start_date", "next_date", "is_active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private Khata user profile."
+    },
+    "/users/{userId}/wallets/{walletId}": {
+      "schema": { "$ref": "#/entities/Wallet" },
+      "description": "Owner-only currency wallets."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "Owner-only bank accounts."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Owner-only custom categories."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/Contact" },
+      "description": "Owner-only contacts."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Owner-only transactions (no base64 photos)."
+    },
+    "/users/{userId}/transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/Transfer" },
+      "description": "Owner-only transfers."
+    },
+    "/users/{userId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Owner-only savings goals."
+    },
+    "/users/{userId}/dpsPlans/{planId}": {
+      "schema": { "$ref": "#/entities/DpsPlan" },
+      "description": "Owner-only DPS plans."
+    },
+    "/users/{userId}/dpsInstallments/{installmentId}": {
+      "schema": { "$ref": "#/entities/DpsInstallment" },
+      "description": "Owner-only DPS installments."
+    },
+    "/users/{userId}/loans/{loanId}": {
+      "schema": { "$ref": "#/entities/Loan" },
+      "description": "Owner-only loans."
+    },
+    "/users/{userId}/recurring/{ruleId}": {
+      "schema": { "$ref": "#/entities/RecurringRule" },
+      "description": "Owner-only recurring rules."
+    }
+  }
+}
